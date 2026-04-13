@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Gear body -->
+  <path d="M41,4 L59,4 L62,18 Q68,21 73,26 L87,20 L97,30 L91,44 Q94,50 94,56 L108,59 L108,77 L94,80 Q92,86 88,91 L94,105 L80,115 L67,108 Q61,111 55,112 L52,126 L34,126 L31,112 Q25,110 20,107 L7,114 L-4,104 L3,90 Q0,84 -1,78 L-14,75 L-14,57 L-1,54 Q1,48 4,43 L-2,30 L8,20 L22,26 Q27,22 33,19 Z" fill="#1a0f00" transform="scale(0.48) translate(4,4)"/>
+  <!-- Gear center hole -->
+  <circle cx="50" cy="56" r="11" fill="none" stroke="#1a0f00" stroke-width="0"/>
+  <!-- Redraw as simpler gear -->
+  <!-- Use path-based gear at correct scale -->
+  <path d="M38.5,16.5 l4.5,-12 l4.5,0 l4.5,12 Q55.5,18 58.5,20 l12,-5.5 l3,3 l-5.5,12 Q69.5,33 70.5,36.5 l12,4.5 l0,4.5 l-12,4.5 Q70,53 68.5,57 l5.5,12 l-3,3 l-12,-5.5 Q55.5,68 52,69 l-4.5,12 l-4.5,0 l-4.5,-12 Q35,68 31.5,66.5 l-12,5.5 l-3,-3 l5.5,-12 Q20,53 19,49.5 l-12,-4.5 l0,-4.5 l12,-4.5 Q20,33 21.5,29 l-5.5,-12 l3,-3 l12,5.5 Q35,18 38.5,16.5 Z" fill="#1a0f00"/>
+  <!-- Gear center -->
+  <circle cx="47.5" cy="47.5" r="10" fill="white"/>
+  <circle cx="47.5" cy="47.5" r="6" fill="#1a0f00"/>
+  <!-- Circuit lines to the right -->
+  <line x1="60" y1="36" x2="72" y2="36" stroke="#1a0f00" stroke-width="4" stroke-linecap="round"/>
+  <line x1="72" y1="36" x2="72" y2="48" stroke="#1a0f00" stroke-width="4" stroke-linecap="round"/>
+  <line x1="72" y1="48" x2="94" y2="48" stroke="#1a0f00" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="94" cy="48" r="5" fill="#1a0f00"/>
+  <line x1="60" y1="47.5" x2="80" y2="47.5" stroke="#1a0f00" stroke-width="0"/>
+  <line x1="60" y1="58" x2="72" y2="58" stroke="#1a0f00" stroke-width="4" stroke-linecap="round"/>
+  <line x1="72" y1="58" x2="72" y2="70" stroke="#1a0f00" stroke-width="4" stroke-linecap="round"/>
+  <line x1="72" y1="70" x2="94" y2="70" stroke="#1a0f00" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="94" cy="70" r="5" fill="#1a0f00"/>
+  <line x1="60" y1="47.5" x2="94" y2="47.5" stroke="#1a0f00" stroke-width="0"/>
+  <!-- Middle line -->
+  <line x1="60" y1="47.5" x2="80" y2="47.5" stroke="#1a0f00" stroke-width="4" stroke-linecap="round"/>
+  <line x1="80" y1="47.5" x2="94" y2="47.5" stroke="#1a0f00" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="94" cy="47.5" r="5" fill="#1a0f00"/>
+</svg>

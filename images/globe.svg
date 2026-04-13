@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Globe circle -->
+  <circle cx="44" cy="44" r="36" fill="none" stroke="#1a0f00" stroke-width="4"/>
+  <!-- Equator -->
+  <ellipse cx="44" cy="44" rx="36" ry="14" fill="none" stroke="#1a0f00" stroke-width="3"/>
+  <!-- Vertical meridian -->
+  <ellipse cx="44" cy="44" rx="16" ry="36" fill="none" stroke="#1a0f00" stroke-width="3"/>
+  <!-- Vertical line through center -->
+  <line x1="44" y1="8" x2="44" y2="80" stroke="#1a0f00" stroke-width="3"/>
+  <!-- Horizontal line through center -->
+  <line x1="8" y1="44" x2="80" y2="44" stroke="#1a0f00" stroke-width="3"/>
+  <!-- Continents suggestion - left mass -->
+  <path d="M20,32 Q24,28 30,30 Q34,28 36,32 Q38,36 34,40 Q30,44 26,42 Q20,40 20,36 Z" fill="#1a0f00"/>
+  <!-- Continents - right mass -->
+  <path d="M50,22 Q56,20 60,24 Q64,28 62,34 Q58,38 54,36 Q50,34 50,28 Z" fill="#1a0f00"/>
+  <!-- Magnifying glass handle -->
+  <circle cx="64" cy="64" r="20" fill="none" stroke="#1a0f00" stroke-width="6"/>
+  <circle cx="64" cy="64" r="14" fill="white" opacity="0.6"/>
+  <line x1="78" y1="78" x2="92" y2="92" stroke="#1a0f00" stroke-width="7" stroke-linecap="round"/>
+</svg>

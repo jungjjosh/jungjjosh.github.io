@@ -1,404 +1,640 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Xmas Countdown - Christmas Countdown Template</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="templatemo-605-xmas-countdown.css">
-<!--
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Joshua Jung</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ── Variables ──────────────────────────────────────────────────── */
+    :root {
+      --bg:    #F6EDD9;
+      --bg2:   #EDD9B5;
+      --tan:   #C9A87A;
+      --tan2:  #9A6E38;
+      --dark:  #28190A;
+      --rec:   min(40vw, 52vh);
+      --box:   calc(var(--rec) * 0.67);
+    }
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    body { background:var(--bg); font-family:'Cormorant Garamond',Georgia,serif; color:var(--dark); overflow-x:hidden; }
 
-TemplateMo 605 Xmas Countdown
+    /* ── LANDING ────────────────────────────────────────────────────── */
+    #landing { position:fixed; inset:0; z-index:500; display:flex; pointer-events:none; }
+    .curtain  { flex:1; height:100%; background:var(--tan2); transition:transform .95s cubic-bezier(.76,0,.24,1); will-change:transform; }
+    #cl { transform-origin:left center; }
+    #cr { transform-origin:right center; }
+    #landing.open #cl { transform:translateX(-101%); }
+    #landing.open #cr { transform:translateX(101%); }
 
-https://templatemo.com/tm-605-xmas-countdown
+    #landing-ui {
+      position:fixed; inset:0; z-index:501;
+      display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1.4rem;
+      pointer-events:none; transition:opacity .4s ease;
+    }
+    #landing-ui h1 {
+      font-weight:300; font-size:clamp(2.2rem,7vw,6rem);
+      letter-spacing:.6em; text-indent:.6em; text-transform:uppercase; color:var(--bg);
+    }
+    .land-sub {
+      font-family:'Montserrat',sans-serif; font-weight:300;
+      font-size:clamp(.55rem,.9vw,.85rem); letter-spacing:.28em; color:#e0c898; text-transform:uppercase;
+    }
+    .land-adj {
+      font-style:italic; font-weight:300;
+      font-size:clamp(.85rem,1.5vw,1.4rem); letter-spacing:.25em; color:#d4b880;
+    }
+    .land-cue {
+      font-family:'Montserrat',sans-serif; font-weight:400;
+      font-size:clamp(.55rem,.85vw,.8rem); letter-spacing:.5em; text-indent:.5em;
+      color:var(--tan); animation:breathe 2.6s ease-in-out infinite; margin-top:.5rem;
+    }
+    @keyframes breathe {
+      0%,100% { opacity:.2; transform:translateY(0); }
+      50%      { opacity:1;  transform:translateY(6px); }
+    }
 
--->
+    /* ── STRUCTURE ──────────────────────────────────────────────────── */
+    #spacer      { height:100vh; }
+    #scroll-wrap { height:620vh; position:relative; }
+    #sticky      { position:sticky; top:0; height:100vh; overflow:hidden; display:flex; flex-direction:column; }
+
+    /* ── HEADER ─────────────────────────────────────────────────────── */
+    #site-header { flex-shrink:0; text-align:center; padding:2.2rem 2rem 1rem; }
+    #site-header h1 {
+      font-weight:300; font-size:clamp(1.8rem,4.5vw,4.2rem);
+      letter-spacing:.58em; text-indent:.58em; text-transform:uppercase; color:var(--dark);
+    }
+    #site-header .hdr-sub {
+      margin-top:.4rem; font-family:'Montserrat',sans-serif; font-weight:300;
+      font-size:clamp(.45rem,.75vw,.72rem); letter-spacing:.22em; color:var(--tan2);
+    }
+    .hdr-rule { margin:.9rem auto 0; width:48px; height:1px; background:var(--tan); }
+
+    /* ── STAGE ──────────────────────────────────────────────────────── */
+    #stage { flex:1; position:relative; overflow:hidden; }
+
+    /* ── VINYL RECORD ───────────────────────────────────────────────── */
+    #record-wrap {
+      position:absolute;
+      width:var(--rec); height:var(--rec);
+      top:48%; left:50%;
+      transform:translate(-50%,-50%);
+      z-index:10;
+    }
+    #record {
+      width:100%; height:100%; border-radius:50%;
+      animation:spin 9s linear infinite;
+      filter:drop-shadow(0 14px 45px rgba(0,0,0,.4));
+    }
+    @keyframes spin { to { transform:rotate(360deg); } }
+
+    .rec-disc {
+      width:100%; height:100%; border-radius:50%; position:relative;
+      background:
+        radial-gradient(ellipse 55% 45% at 38% 34%, rgba(255,255,255,.07) 0%, transparent 65%),
+        repeating-radial-gradient(circle at 50% 50%, #0e0e0e 0px,#0e0e0e 1.5px,#1b1b1b 1.5px,#1b1b1b 5px);
+    }
+    /* Spinning tonearm — rotates with the disc, anchored at center */
+    .rec-needle {
+      position:absolute;
+      top:50%; left:calc(50% - 3px);
+      width:6px; height:47%;
+      background:linear-gradient(to bottom, rgba(255,255,255,.55) 0%, rgba(201,168,122,.15) 100%);
+      border-radius:0 0 4px 4px;
+      z-index:4;
+    }
+    .rec-hole {
+      position:absolute; top:50%; left:50%;
+      transform:translate(-50%,-50%);
+      width:6%; height:6%; border-radius:50%;
+      background:var(--bg); box-shadow:0 0 0 1px #666; z-index:5;
+    }
+
+    /* ── SVG CONNECTOR LINES ────────────────────────────────────────── */
+    #connectors { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:6; overflow:visible; }
+    .c-line { stroke:var(--tan); stroke-width:1; stroke-dasharray:4 4; opacity:0; transition:opacity .65s ease; }
+    .c-line.on { opacity:.45; }
+
+    /* ── MUSIC NOTES ────────────────────────────────────────────────── */
+    .music-note {
+      position:absolute; pointer-events:none; z-index:25;
+      font-size:1.4rem; color:var(--tan2);
+      animation:floatNote 1.5s ease-out forwards;
+    }
+    @keyframes floatNote {
+      0%   { opacity:1; transform:translate(0,0) scale(1); }
+      100% { opacity:0; transform:translate(var(--nx),var(--ny)) scale(.5); }
+    }
+
+    /* ── ALBUM BOXES ────────────────────────────────────────────────── */
+    .box {
+      position:absolute;
+      width:var(--box); height:var(--box);
+      border:3.5px solid var(--tan2);
+      cursor:pointer; z-index:15;
+      opacity:0; transition:opacity .65s ease, transform .65s ease;
+      overflow:hidden; user-select:none;
+      display:flex; align-items:center; justify-content:center;
+    }
+    .box:hover .box-overlay { background:rgba(28,15,4,.58); }
+    .box:hover .box-title   { letter-spacing:.22em; }
+
+    /* Album art layer (image fills entire box) */
+    .box-art {
+      position:absolute; inset:0;
+      display:flex; align-items:center; justify-content:center;
+      background:var(--bg2);
+    }
+    .box-art img {
+      width:62%; height:62%; object-fit:contain;
+      filter:brightness(0) opacity(0.55);
+    }
+    /* Dark overlay for text contrast */
+    .box-overlay {
+      position:absolute; inset:0;
+      background:rgba(28,15,4,.45);
+      transition:background .25s ease;
+      display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.4rem;
+    }
+    .box-num {
+      font-family:'Montserrat',sans-serif; font-weight:300; font-style:normal;
+      font-size:clamp(.5rem,.85vw,.8rem); color:rgba(246,237,217,.6);
+      letter-spacing:.2em;
+    }
+    .box-title {
+      font-family:'Montserrat',sans-serif; font-weight:600;
+      font-size:clamp(.5rem,.78vw,.78rem);
+      letter-spacing:.18em; text-transform:uppercase; text-indent:.18em;
+      color:#F6EDD9; text-align:center; padding:0 .6rem;
+      transition:letter-spacing .25s ease;
+    }
+
+    /* Individual box background tints (each box gets its own warm palette) */
+    #b1 .box-art { background:linear-gradient(135deg,#E8C880,#B8882A); }
+    #b2 .box-art { background:linear-gradient(150deg,#D4A860,#9A6220); }
+    #b3 .box-art { background:linear-gradient(120deg,#C89050,#88581A); }
+    #b4 .box-art { background:radial-gradient(circle at 38% 36%,#DDB850,#9A6A28); }
+    #b5 .box-art { background:linear-gradient(0deg,#A07830,#D8A858); }
+    #b6 .box-art { background:conic-gradient(from 30deg,#C9A87A,#9A6E38,#E0C060,#A07838,#C9A87A); }
+
+    /* ── BOX POSITIONS (1:30 → 3 → 4:30 → 7:30 → 9 → 10:30) ──────── */
+    /* 1:30 – upper right */
+    #b1 { top:3%; right:3%; transform:translate(16px,-16px); }
+    #b1.on { opacity:1; transform:translate(0,0); }
+
+    /* 3 o'clock – right middle */
+    #b2 { top:50%; right:.5%; transform:translate(16px,-50%); }
+    #b2.on { opacity:1; transform:translate(0,-50%); }
+
+    /* 4:30 – lower right */
+    #b3 { bottom:3%; right:3%; transform:translate(16px,16px); }
+    #b3.on { opacity:1; transform:translate(0,0); }
+
+    /* 7:30 – lower left */
+    #b4 { bottom:3%; left:3%; transform:translate(-16px,16px); }
+    #b4.on { opacity:1; transform:translate(0,0); }
+
+    /* 9 o'clock – left middle */
+    #b5 { top:50%; left:.5%; transform:translate(-16px,-50%); }
+    #b5.on { opacity:1; transform:translate(0,-50%); }
+
+    /* 10:30 – upper left */
+    #b6 { top:3%; left:3%; transform:translate(-16px,-16px); }
+    #b6.on { opacity:1; transform:translate(0,0); }
+
+    /* ── MODAL ──────────────────────────────────────────────────────── */
+    #modal-bg {
+      display:none; position:fixed; inset:0; z-index:900;
+      background:rgba(28,15,4,.55); backdrop-filter:blur(5px);
+      align-items:center; justify-content:center;
+    }
+    #modal-bg.show { display:flex; }
+    #modal {
+      background:var(--bg); border:2px solid var(--tan2);
+      max-width:520px; width:92%; padding:2.4rem 2.8rem;
+      position:relative; max-height:88vh; overflow-y:auto;
+      animation:modalIn .35s cubic-bezier(.34,1.56,.64,1) both;
+    }
+    @keyframes modalIn { from{opacity:0;transform:scale(.88)} to{opacity:1;transform:scale(1)} }
+    #modal-close {
+      position:absolute; top:1rem; right:1.2rem;
+      background:none; border:none; cursor:pointer;
+      font-size:1.3rem; color:var(--tan2); line-height:1;
+    }
+    #modal-num {
+      font-style:italic; font-weight:300;
+      font-size:.85rem; color:var(--tan); letter-spacing:.2em; margin-bottom:.3rem;
+    }
+    #modal-title {
+      font-weight:500; font-size:clamp(1.4rem,3vw,2.2rem);
+      letter-spacing:.1em; text-transform:uppercase; color:var(--dark);
+      margin-bottom:1.1rem; border-bottom:1px solid var(--tan); padding-bottom:.75rem;
+    }
+    #modal-body {
+      font-size:clamp(.85rem,1.15vw,1rem); line-height:1.8;
+      color:var(--dark); margin-bottom:1rem; white-space:pre-wrap;
+    }
+    /* Skills pills */
+    .skills-row {
+      display:flex; flex-wrap:wrap; gap:.4rem; margin-bottom:1.3rem;
+    }
+    .skill-pill {
+      font-family:'Montserrat',sans-serif; font-size:.55rem; font-weight:500;
+      letter-spacing:.15em; text-transform:uppercase;
+      padding:.28rem .7rem; border:1px solid var(--tan2); color:var(--tan2);
+      border-radius:2px;
+    }
+    #modal-song {
+      display:flex; align-items:center; gap:.8rem;
+      padding:.75rem 1rem; background:var(--bg2); border-left:3px solid var(--tan2);
+    }
+    .song-icon { font-size:1.2rem; color:var(--tan2); flex-shrink:0; }
+    .song-label {
+      font-family:'Montserrat',sans-serif; font-size:.58rem; font-weight:300;
+      letter-spacing:.18em; text-transform:uppercase; color:var(--tan2);
+      display:block; margin-bottom:.12rem;
+    }
+    .song-text { font-weight:500; font-style:italic; font-size:clamp(.85rem,1.1vw,1rem); color:var(--dark); }
+
+    /* ── CONTACT SECTION ────────────────────────────────────────────── */
+    #contact {
+      min-height:100vh; display:flex; flex-direction:column;
+      align-items:center; justify-content:center; gap:2.8rem;
+      background:var(--bg); padding:4rem 2rem;
+    }
+    #contact h2 {
+      font-weight:300; font-size:clamp(1.8rem,4vw,3.5rem);
+      letter-spacing:.5em; text-indent:.5em; text-transform:uppercase; color:var(--dark);
+    }
+    .contact-rule { width:48px; height:1px; background:var(--tan); }
+    .contact-links { display:flex; align-items:center; gap:4rem; }
+    .contact-link {
+      display:flex; flex-direction:column; align-items:center; gap:.75rem;
+      text-decoration:none; color:var(--tan2);
+      transition:color .2s ease, transform .2s ease;
+    }
+    .contact-link:hover { color:var(--dark); transform:translateY(-5px); }
+    .contact-link svg { width:44px; height:44px; fill:currentColor; }
+    .contact-link span {
+      font-family:'Montserrat',sans-serif; font-weight:300;
+      font-size:.58rem; letter-spacing:.22em; text-transform:uppercase;
+    }
+  </style>
 </head>
 <body>
-    <!-- Background -->
-    <div class="grid-bg"></div>
-    <div class="particles" id="particles"></div>
 
-    <!-- Header -->
-    <header id="header">
-        <a href="#hero" class="logo">
-            <div class="logo-icon">🎄</div>
-            <span class="logo-text">Josh's ∏<span>Website</span></span>
-        </a>
-        <nav id="nav">
-            <a href="#hero">Home</a>
-            <a href="#about">About</a>
-            <a href="#events">Events</a>
-            <a href="#traditions">Traditions</a>
-            <a href="#newsletter" class="nav-cta">Subscribe</a>
-        </nav>
-        <div class="nav-toggle" id="navToggle">
-            <span></span>
-            <span></span>
-            <span></span>
-        </div>
-    </header>
+<!-- ══ LANDING ══════════════════════════════════════════════════════ -->
+<div id="landing">
+  <div class="curtain" id="cl"></div>
+  <div class="curtain" id="cr"></div>
+</div>
+<div id="landing-ui">
+  <h1>Joshua Jung</h1>
+  <p class="land-sub">Cornell University &nbsp;·&nbsp; Electrical &amp; Computer Engineering &nbsp;·&nbsp; Class of 2029</p>
+  <p class="land-adj">Problem Solver &nbsp;·&nbsp; Creative</p>
+  <p class="land-cue">↓ &nbsp; Scroll! &nbsp; ↓</p>
+</div>
 
-    <!-- Hero Section -->
-    <section class="hero" id="hero">
-        <div class="hero-badge">
-            <span class="dot"></span>
-            Live Countdown Active
-        </div>
-        <h1>Christmas<br><span class="gradient">Countdown</span></h1>
-        <p class="hero-subtitle">Every second brings us closer to the most magical celebration of the year</p>
-        
-        <div class="countdown-wrapper">
-            <div class="countdown" id="countdown">
-                <div class="countdown-item">
-                    <span class="countdown-number" id="days">00</span>
-                    <span class="countdown-label">Days</span>
-                </div>
-                <span class="countdown-colon">:</span>
-                <div class="countdown-item">
-                    <span class="countdown-number" id="hours">00</span>
-                    <span class="countdown-label">Hours</span>
-                </div>
-                <span class="countdown-colon">:</span>
-                <div class="countdown-item">
-                    <span class="countdown-number" id="minutes">00</span>
-                    <span class="countdown-label">Minutes</span>
-                </div>
-                <span class="countdown-colon">:</span>
-                <div class="countdown-item">
-                    <span class="countdown-number" id="seconds">00</span>
-                    <span class="countdown-label">Seconds</span>
-                </div>
-            </div>
+<div id="spacer"></div>
 
-            <div class="target-date">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                    <line x1="16" y1="2" x2="16" y2="6"></line>
-                    <line x1="8" y1="2" x2="8" y2="6"></line>
-                    <line x1="3" y1="10" x2="21" y2="10"></line>
-                </svg>
-                December 25, 2025 at 6:00 PM
-            </div>
-        </div>
+<!-- ══ MAIN STICKY ══════════════════════════════════════════════════ -->
+<div id="scroll-wrap">
+  <div id="sticky">
 
-        <div class="scroll-indicator">
-            <span>Scroll</span>
-            <div class="line"></div>
-        </div>
-    </section>
+    <div id="site-header">
+      <h1>Joshua Jung</h1>
+      <p class="hdr-sub">Palisades Park, NJ &nbsp;·&nbsp; Cornell University &nbsp;·&nbsp; Electrical &amp; Computer Engineering</p>
+      <div class="hdr-rule"></div>
+    </div>
 
-    <!-- About Section -->
-    <section class="about" id="about">
-        <div class="section-header">
-            <span class="section-tag">About Us</span>
-            <h2 class="section-title">The Spirit of Christmas</h2>
-            <p class="section-subtitle">Celebrating traditions, creating memories, and spreading joy</p>
-        </div>
-        <div class="about-grid">
-            <div class="about-image">
-                <div class="about-image-stack">
-                    <div class="about-img-item img-1">
-                        <img src="images/christmas-pic-21.jpg" alt="Christmas Tree">
-                    </div>
-                    <div class="about-img-item img-2">
-                        <img src="images/christmas-pic-22.jpg" alt="Christmas Lights">
-                    </div>
-                    <div class="about-img-item img-3">
-                        <img src="images/christmas-pic-23.jpg" alt="Christmas Ornaments">
-                    </div>
-                </div>
-            </div>
-            <div class="about-content">
-                <h3>A Time for <span>Wonder</span> & Celebration</h3>
-                <p>Christmas is more than a holiday—it's a season of warmth, togetherness, and the simple joy of giving. As lights twinkle and snow falls, we're reminded of what truly matters.</p>
-                <p>Whether gathering with loved ones or finding peace in quiet moments, this season invites us to pause, reflect, and celebrate the magic around us.</p>
-                <div class="about-features">
-                    <div class="about-feature">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <polyline points="20 6 9 17 4 12"></polyline>
-                        </svg>
-                        Family Traditions
-                    </div>
-                    <div class="about-feature">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <polyline points="20 6 9 17 4 12"></polyline>
-                        </svg>
-                        Gift Giving
-                    </div>
-                    <div class="about-feature">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <polyline points="20 6 9 17 4 12"></polyline>
-                        </svg>
-                        Holiday Feasts
-                    </div>
-                    <div class="about-feature">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <polyline points="20 6 9 17 4 12"></polyline>
-                        </svg>
-                        Seasonal Music
-                    </div>
-                </div>
-                <div class="about-templatemo">
-                    <p>This free Christmas template is brought to you by <strong>TemplateMo</strong> — your destination for beautiful, modern website templates. Download hundreds of free HTML CSS templates for your personal and commercial projects.</p>
-                    <a href="https://templatemo.com" target="_blank" class="btn-templatemo">
-                        <span>Visit TemplateMo</span>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <line x1="7" y1="17" x2="17" y2="7"></line>
-                            <polyline points="7 7 17 7 17 17"></polyline>
-                        </svg>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
+    <div id="stage">
+      <svg id="connectors" xmlns="http://www.w3.org/2000/svg"></svg>
 
-    <!-- Events Section -->
-    <section class="events" id="events">
-        <div class="section-header">
-            <span class="section-tag">Upcoming</span>
-            <h2 class="section-title">Holiday Events</h2>
-            <p class="section-subtitle">Mark your calendar for these special celebrations</p>
+      <!-- Boxes — 1:30, 3, 4:30, 7:30, 9, 10:30 -->
+      <div class="box" id="b1" data-idx="0">
+        <div class="box-art"><img src="images/graduation.svg" alt="Education"></div>
+        <div class="box-overlay">
+          <span class="box-num">01</span>
+          <span class="box-title">Education</span>
         </div>
-        <div class="events-grid">
-            <div class="event-card">
-                <div class="event-image">
-                    <img src="images/christmas-pic-31.jpg" alt="Carol Night">
-                    <div class="event-date-badge">
-                        <div class="day">15</div>
-                        <div class="month">Dec</div>
-                    </div>
-                </div>
-                <div class="event-content">
-                    <h3>Carol Night</h3>
-                    <p>An evening of classic Christmas carols performed by our community choir under the stars.</p>
-                    <div class="event-meta">
-                        <span>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <circle cx="12" cy="12" r="10"></circle>
-                                <polyline points="12 6 12 12 16 14"></polyline>
-                            </svg>
-                            7:00 PM
-                        </span>
-                        <span>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                                <circle cx="12" cy="10" r="3"></circle>
-                            </svg>
-                            Town Square
-                        </span>
-                    </div>
-                </div>
-            </div>
-            <div class="event-card">
-                <div class="event-image">
-                    <img src="images/christmas-pic-32.jpg" alt="Cookie Exchange">
-                    <div class="event-date-badge">
-                        <div class="day">20</div>
-                        <div class="month">Dec</div>
-                    </div>
-                </div>
-                <div class="event-content">
-                    <h3>Cookie Exchange</h3>
-                    <p>Bring your favorite holiday treats and swap recipes with neighbors at our annual gathering.</p>
-                    <div class="event-meta">
-                        <span>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <circle cx="12" cy="12" r="10"></circle>
-                                <polyline points="12 6 12 12 16 14"></polyline>
-                            </svg>
-                            3:00 PM
-                        </span>
-                        <span>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                                <circle cx="12" cy="10" r="3"></circle>
-                            </svg>
-                            Community Hall
-                        </span>
-                    </div>
-                </div>
-            </div>
-            <div class="event-card">
-                <div class="event-image">
-                    <img src="images/christmas-pic-33.jpg" alt="Candlelight Vigil">
-                    <div class="event-date-badge">
-                        <div class="day">24</div>
-                        <div class="month">Dec</div>
-                    </div>
-                </div>
-                <div class="event-content">
-                    <h3>Candlelight Vigil</h3>
-                    <p>A peaceful Christmas Eve celebration with candlelight, reflection, and seasonal spirit.</p>
-                    <div class="event-meta">
-                        <span>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <circle cx="12" cy="12" r="10"></circle>
-                                <polyline points="12 6 12 12 16 14"></polyline>
-                            </svg>
-                            9:00 PM
-                        </span>
-                        <span>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                                <circle cx="12" cy="10" r="3"></circle>
-                            </svg>
-                            City Chapel
-                        </span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+      </div>
 
-    <!-- Traditions Section -->
-    <section class="traditions" id="traditions">
-        <div class="section-header">
-            <span class="section-tag">Cherished</span>
-            <h2 class="section-title">Holiday Traditions</h2>
-            <p class="section-subtitle">The timeless rituals that make Christmas special</p>
+      <div class="box" id="b2" data-idx="1">
+        <div class="box-art"><img src="images/circuit.svg" alt="Cornell Nexus"></div>
+        <div class="box-overlay">
+          <span class="box-num">02</span>
+          <span class="box-title">Cornell&nbsp;Nexus</span>
         </div>
-        <div class="traditions-grid">
-            <div class="tradition-card">
-                <div class="tradition-image">
-                    <img src="images/christmas-pic-41.jpg" alt="Decorating Tree">
-                </div>
-                <div class="tradition-content">
-                    <div class="tradition-number">01</div>
-                    <h3>Decorating the Tree</h3>
-                    <p>Hanging ornaments collected over the years, each one telling its own story of Christmases past.</p>
-                    <a href="#" class="tradition-btn">
-                        <span>Learn More</span>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <line x1="5" y1="12" x2="19" y2="12"></line>
-                            <polyline points="12 5 19 12 12 19"></polyline>
-                        </svg>
-                    </a>
-                </div>
-            </div>
-            <div class="tradition-card">
-                <div class="tradition-image">
-                    <img src="images/christmas-pic-42.jpg" alt="Gift Exchange">
-                </div>
-                <div class="tradition-content">
-                    <div class="tradition-number">02</div>
-                    <h3>Secret Gift Exchange</h3>
-                    <p>Finding the perfect gift for someone special, wrapped with love and anticipation.</p>
-                    <a href="#" class="tradition-btn">
-                        <span>Learn More</span>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <line x1="5" y1="12" x2="19" y2="12"></line>
-                            <polyline points="12 5 19 12 12 19"></polyline>
-                        </svg>
-                    </a>
-                </div>
-            </div>
-            <div class="tradition-card">
-                <div class="tradition-image">
-                    <img src="images/christmas-pic-43.jpg" alt="Hot Cocoa">
-                </div>
-                <div class="tradition-content">
-                    <div class="tradition-number">03</div>
-                    <h3>Hot Cocoa Nights</h3>
-                    <p>Gathering by the fire with warm mugs, sharing stories as snow falls softly outside.</p>
-                    <a href="#" class="tradition-btn">
-                        <span>Learn More</span>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <line x1="5" y1="12" x2="19" y2="12"></line>
-                            <polyline points="12 5 19 12 12 19"></polyline>
-                        </svg>
-                    </a>
-                </div>
-            </div>
-            <div class="tradition-card">
-                <div class="tradition-image">
-                    <img src="images/christmas-pic-44.jpg" alt="Christmas Feast">
-                </div>
-                <div class="tradition-content">
-                    <div class="tradition-number">04</div>
-                    <h3>Christmas Feast</h3>
-                    <p>Gathering around the table with family for a special meal and cherished conversations.</p>
-                    <a href="#" class="tradition-btn">
-                        <span>Learn More</span>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <line x1="5" y1="12" x2="19" y2="12"></line>
-                            <polyline points="12 5 19 12 12 19"></polyline>
-                        </svg>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
+      </div>
 
-    <!-- Newsletter Section -->
-    <section class="newsletter" id="newsletter">
-        <div class="newsletter-container">
-            <div class="section-header" style="margin-bottom: 40px;">
-                <span class="section-tag">Stay Updated</span>
-                <h2 class="section-title">Join the Celebration</h2>
-            </div>
-            <p>Subscribe to receive holiday updates, event reminders, and a sprinkle of Christmas magic delivered to your inbox.</p>
-            <form class="newsletter-form" id="newsletterForm">
-                <input type="email" placeholder="Enter your email address" required>
-                <button type="submit">Subscribe</button>
-            </form>
+      <div class="box" id="b3" data-idx="2">
+        <div class="box-art"><img src="images/globe.svg" alt="Research"></div>
+        <div class="box-overlay">
+          <span class="box-num">03</span>
+          <span class="box-title">Research</span>
         </div>
-    </section>
+      </div>
 
-    <!-- Footer -->
-    <footer>
-        <div class="footer-grid">
-            <div class="footer-brand">
-                <a href="#hero" class="logo">
-                    <div class="logo-icon">🎄</div>
-                    <span class="logo-text">Xmas<span>Countdown</span></span>
-                </a>
-                <p>Celebrating the magic of Christmas with a live countdown, events, and traditions that bring us together.</p>
-                <div class="footer-social">
-                    <a href="#" title="Facebook">f</a>
-                    <a href="#" title="Instagram">◎</a>
-                    <a href="#" title="Twitter">𝕏</a>
-                    <a href="#" title="YouTube">▶</a>
-                </div>
-            </div>
-            <div class="footer-column">
-                <h4>Navigation</h4>
-                <ul>
-                    <li><a href="#hero">Home</a></li>
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#events">Events</a></li>
-                    <li><a href="#traditions">Traditions</a></li>
-                </ul>
-            </div>
-            <div class="footer-column">
-                <h4>Resources</h4>
-                <ul>
-                    <li><a href="#">Gift Ideas</a></li>
-                    <li><a href="#">Holiday Recipes</a></li>
-                    <li><a href="#">Decoration Tips</a></li>
-                    <li><a href="#">Event Planning</a></li>
-                </ul>
-            </div>
-            <div class="footer-column">
-                <h4>Contact</h4>
-                <ul>
-                    <li><a href="#">hello@christmas25.com</a></li>
-                    <li><a href="#">Support</a></li>
-                    <li><a href="#">FAQ</a></li>
-                </ul>
-            </div>
+      <div class="box" id="b4" data-idx="3">
+        <div class="box-art"><img src="images/atom.svg" alt="Science Olympiad"></div>
+        <div class="box-overlay">
+          <span class="box-num">04</span>
+          <span class="box-title">Science&nbsp;Olympiad</span>
         </div>
-        <div class="footer-bottom">
-            <p>© 2025 Xmas Countdown. Designed by <a rel="nofollow" href="https://templatemo.com" target="_blank">TemplateMo</a></p>
-            <div class="footer-legal">
-                <a href="#">Privacy Policy</a>
-                <a href="#">Terms of Service</a>
-            </div>
-        </div>
-    </footer>
+      </div>
 
-<script src="templatemo-605-countdown-scripts.js"></script>
+      <div class="box" id="b5" data-idx="4">
+        <div class="box-art"><img src="images/winged-foot.svg" alt="Athletics"></div>
+        <div class="box-overlay">
+          <span class="box-num">05</span>
+          <span class="box-title">Athletics</span>
+        </div>
+      </div>
+
+      <div class="box" id="b6" data-idx="5">
+        <div class="box-art"></div>
+        <div class="box-overlay">
+          <span class="box-num">06</span>
+          <span class="box-title">Interests</span>
+        </div>
+      </div>
+
+      <!-- Vinyl record -->
+      <div id="record-wrap">
+        <div id="record">
+          <div class="rec-disc">
+            <div class="rec-needle"></div>
+            <div class="rec-hole"></div>
+          </div>
+        </div>
+      </div>
+    </div><!-- /stage -->
+  </div><!-- /sticky -->
+</div><!-- /scroll-wrap -->
+
+<!-- ══ CONTACT ══════════════════════════════════════════════════════ -->
+<section id="contact">
+  <h2>Contact Me</h2>
+  <div class="contact-rule"></div>
+  <div class="contact-links">
+    <a class="contact-link" href="https://www.linkedin.com/in/jungjjoshua" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      <span>LinkedIn</span>
+    </a>
+    <a class="contact-link" href="mailto:jungjjoshua@gmail.com">
+      <svg viewBox="0 0 24 24"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.144C21.69 2.28 24 3.434 24 5.457z"/></svg>
+      <span>Gmail</span>
+    </a>
+    <a class="contact-link" href="https://github.com/jungjjosh" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+      <span>GitHub</span>
+    </a>
+  </div>
+</section>
+
+<!-- ══ MODAL ══════════════════════════════════════════════════════════ -->
+<div id="modal-bg">
+  <div id="modal">
+    <button id="modal-close" aria-label="Close">✕</button>
+    <div id="modal-num"></div>
+    <div id="modal-title"></div>
+    <div id="modal-body"></div>
+    <div class="skills-row" id="modal-skills"></div>
+    <div id="modal-song">
+      <span class="song-icon">♪</span>
+      <div>
+        <span class="song-label">Listening to</span>
+        <span class="song-text" id="modal-song-text"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ── Data ──────────────────────────────────────────────────────── */
+  const DATA = [
+    {
+      num: '01', title: 'Education',
+      body:
+`Josh is currently attending Cornell University in the Duffield College of Engineering. He is studying Electrical & Computer Engineering, hoping to pursue a concentration in Power & Energy.
+
+His current GPA is 3.78 / 4.00, and is expected to graduate in May 2029.
+
+He also attended Regis High School in New York City, graduating in June 2025 with a 3.89 GPA unweighted, an SAT score of 1560, and earning recognition as a National Merit Scholarship Semifinalist.`,
+      skills: ['Ambitious', 'Academic'],
+      song: '\u201cI Wonder\u201d \u2014 Kanye West'
+    },
+    {
+      num: '02', title: 'Cornell Nexus',
+      body:
+`As a member of the Cornell Nexus electrical subteam, Josh has completed a project using Arduino (C++) with sensors and a breadboard-based circuit system that displayed temperature, orientation, distance, and fan speed using sensors, a motor, LEDs, and an LCD.
+
+He has also gained experience with microcontroller programming, circuit prototyping, and custom PCB design using Altium.`,
+      skills: ['Altium', 'C++'],
+      song: '\u201cHigh and Low\u201d \u2014 Empire of the Sun'
+    },
+    {
+      num: '03', title: 'Research',
+      body:
+`Researching with the SCIIS lab group under the mentorship of a PhD candidate, Josh conducted sustainability and construction management research through structured data collection and analysis of 3 case studies.
+
+He synthesized these findings into concise 2\u20133 page weekly research briefs and reports for academic project development.`,
+      skills: ['Communication', 'Analytical Writing'],
+      song: '\u201cHouston Old Head\u201d \u2014 A$AP Rocky'
+    },
+    {
+      num: '04', title: 'Science Olympiad',
+      body:
+`Josh helped captain the Regis Science Olympiad team to States for the first time in three years, achieving 4th at the 2025 NY North Regionals.
+
+Individually, he achieved 2nd in Wind Power, 3rd in Anatomy & Physiology, and 4th in Materials Science.`,
+      skills: ['Leadership', 'Preparation'],
+      song: '\u201cToronto 2014\u201d \u2014 Daniel Caesar'
+    },
+    {
+      num: '05', title: 'Athletics',
+      body:
+`On the varsity cross country and track teams, Josh achieved personal best times of 2:24 in the 800m and 5:09 in the 1600m races.
+
+He was also one of two freshmen selected to receive a Coach\u2019s Award for outstanding effort and commitment.
+
+He also enjoyed 4 years of long runs in beautiful Central Park.`,
+      skills: ['Mentality', 'Discipline'],
+      song: '\u201cThe Chain\u201d \u2014 Fleetwood Mac'
+    },
+    {
+      num: '06', title: 'Interests',
+      body:
+`Whether he\u2019s making Spotify playlists or strumming on his guitar, Josh is always seeking to find the next great song.
+
+He also loves to run, bike, and lift, and cook and bake new recipes to refuel.
+
+Catch him watching F1, soccer, and basketball highlights in his free time!`,
+      skills: ['Running', 'Music'],
+      song: '\u201cDon\u2019t Look Back In Anger\u201d \u2014 Oasis'
+    }
+  ];
+
+  /* ── Elements ──────────────────────────────────────────────────── */
+  const landing    = document.getElementById('landing');
+  const landingUI  = document.getElementById('landing-ui');
+  const record     = document.getElementById('record');
+  const stage      = document.getElementById('stage');
+  const svgEl      = document.getElementById('connectors');
+  const modalBg    = document.getElementById('modal-bg');
+  const modalNum   = document.getElementById('modal-num');
+  const modalTtl   = document.getElementById('modal-title');
+  const modalBdy   = document.getElementById('modal-body');
+  const modalSkills= document.getElementById('modal-skills');
+  const modalSong  = document.getElementById('modal-song-text');
+  const BOX_IDS    = ['b1','b2','b3','b4','b5','b6'];
+  const boxes      = BOX_IDS.map(id => document.getElementById(id));
+  const lines      = [];
+  const revealed   = new Set(); // track which boxes have spawned notes
+
+  /* ── Music notes ───────────────────────────────────────────────── */
+  const NOTES = ['♪','♫','♩','♬','♭'];
+  function spawnNotes(box) {
+    const sRect = stage.getBoundingClientRect();
+    const bRect = box.getBoundingClientRect();
+    const cx = bRect.left - sRect.left + bRect.width  / 2;
+    const cy = bRect.top  - sRect.top  + bRect.height / 2;
+
+    for (let i = 0; i < 7; i++) {
+      const note = document.createElement('span');
+      note.className = 'music-note';
+      note.textContent = NOTES[Math.floor(Math.random() * NOTES.length)];
+
+      const angle  = Math.random() * Math.PI * 2;
+      const radius = bRect.width * 0.35 + Math.random() * bRect.width * 0.2;
+      const nx     = (Math.cos(angle) * (40 + Math.random() * 60)).toFixed(1);
+      const ny     = (-30 - Math.random() * 50).toFixed(1);  // bias upward
+
+      note.style.left = (cx + Math.cos(angle) * radius) + 'px';
+      note.style.top  = (cy + Math.sin(angle) * radius) + 'px';
+      note.style.setProperty('--nx', nx + 'px');
+      note.style.setProperty('--ny', ny + 'px');
+      note.style.animationDelay = (i * 80) + 'ms';
+      note.style.fontSize = (.9 + Math.random() * .8) + 'rem';
+
+      stage.appendChild(note);
+      setTimeout(() => note.remove(), 1700 + i * 80);
+    }
+  }
+
+  /* ── Connectors ────────────────────────────────────────────────── */
+  function rectEdgePoint(rect, sRect, angle) {
+    const cx = rect.left - sRect.left + rect.width  / 2;
+    const cy = rect.top  - sRect.top  + rect.height / 2;
+    const hw = rect.width / 2, hh = rect.height / 2;
+    const a  = angle + Math.PI, ca = Math.cos(a), sa = Math.sin(a);
+    const t  = Math.abs(ca) * hh > Math.abs(sa) * hw ? hw / Math.abs(ca) : hh / Math.abs(sa);
+    return { x: cx + ca * t, y: cy + sa * t };
+  }
+
+  function buildConnectors() {
+    while (svgEl.firstChild) svgEl.removeChild(svgEl.firstChild);
+    lines.length = 0;
+    const sRect = stage.getBoundingClientRect();
+    const rRect = record.getBoundingClientRect();
+    const rCX   = rRect.left - sRect.left + rRect.width  / 2;
+    const rCY   = rRect.top  - sRect.top  + rRect.height / 2;
+    const rR    = rRect.width / 2;
+
+    boxes.forEach(box => {
+      const bRect = box.getBoundingClientRect();
+      const bCX   = bRect.left - sRect.left + bRect.width  / 2;
+      const bCY   = bRect.top  - sRect.top  + bRect.height / 2;
+      const angle = Math.atan2(bCY - rCY, bCX - rCX);
+      const x1    = rCX + Math.cos(angle) * rR;
+      const y1    = rCY + Math.sin(angle) * rR;
+      const ep    = rectEdgePoint(bRect, sRect, angle);
+      const line  = document.createElementNS('http://www.w3.org/2000/svg','line');
+      line.setAttribute('x1', x1.toFixed(1));
+      line.setAttribute('y1', y1.toFixed(1));
+      line.setAttribute('x2', ep.x.toFixed(1));
+      line.setAttribute('y2', ep.y.toFixed(1));
+      line.classList.add('c-line');
+      svgEl.appendChild(line);
+      lines.push(line);
+    });
+  }
+
+  /* ── Scroll ────────────────────────────────────────────────────── */
+  const VH         = window.innerHeight;
+  const PER_BOX    = VH * 0.65;
+  const MAIN_START = VH;
+
+  function onScroll() {
+    const sy = window.scrollY;
+
+    if (sy > VH * 0.12) {
+      landing.classList.add('open');
+      landingUI.style.opacity = '0';
+    } else {
+      landing.classList.remove('open');
+      landingUI.style.opacity = '1';
+    }
+
+    const sc = Math.max(0, sy - MAIN_START);
+    boxes.forEach((box, i) => {
+      const line    = lines[i];
+      const visible = sc >= i * PER_BOX;
+      if (visible) {
+        if (!box.classList.contains('on')) {
+          box.classList.add('on');
+          if (line) line.classList.add('on');
+          if (!revealed.has(i)) {
+            revealed.add(i);
+            // Short delay so box is visible before notes spawn
+            setTimeout(() => spawnNotes(box), 350);
+          }
+        }
+      } else {
+        box.classList.remove('on');
+        if (line) line.classList.remove('on');
+      }
+    });
+  }
+
+  /* ── Modal ─────────────────────────────────────────────────────── */
+  function openModal(idx) {
+    const d = DATA[idx];
+    modalNum.textContent  = d.num;
+    modalTtl.textContent  = d.title;
+    modalBdy.textContent  = d.body;
+    modalSong.textContent = d.song;
+    modalSkills.innerHTML = d.skills
+      .map(s => `<span class="skill-pill">${s}</span>`)
+      .join('');
+    modalBg.classList.add('show');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() {
+    modalBg.classList.remove('show');
+    document.body.style.overflow = '';
+  }
+
+  boxes.forEach(box => {
+    box.addEventListener('click', () => {
+      if (box.classList.contains('on')) openModal(+box.dataset.idx);
+    });
+  });
+  document.getElementById('modal-close').addEventListener('click', closeModal);
+  modalBg.addEventListener('click', e => { if (e.target === modalBg) closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+  /* ── Init ──────────────────────────────────────────────────────── */
+  window.addEventListener('scroll', onScroll, { passive: true });
+  requestAnimationFrame(() => requestAnimationFrame(() => { buildConnectors(); onScroll(); }));
+  let rsz;
+  window.addEventListener('resize', () => { clearTimeout(rsz); rsz = setTimeout(buildConnectors, 120); });
+}());
+</script>
 </body>
 </html>

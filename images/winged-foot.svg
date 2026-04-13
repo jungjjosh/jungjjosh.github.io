@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Boot/shoe body -->
+  <path d="M28,85 L28,45 Q28,35 36,32 L50,30 Q58,29 62,35 L68,50 L80,52 Q88,54 90,62 Q92,72 84,76 L28,85 Z" fill="#1a0f00"/>
+  <!-- Boot toe -->
+  <path d="M68,50 L80,52 Q92,54 92,65 Q92,76 80,76 L28,84" fill="none" stroke="#1a0f00" stroke-width="0"/>
+  <!-- Wing upper feathers -->
+  <path d="M40,30 Q30,10 12,6 Q20,18 36,26 Z" fill="#1a0f00"/>
+  <path d="M44,28 Q36,8 18,8 Q26,20 42,24 Z" fill="#1a0f00"/>
+  <path d="M48,27 Q42,6 24,10 Q32,22 46,22 Z" fill="#1a0f00"/>
+  <path d="M52,27 Q48,6 30,12 Q38,24 50,22 Z" fill="#1a0f00"/>
+  <path d="M56,28 Q54,8 36,14 Q42,26 54,24 Z" fill="#1a0f00"/>
+  <!-- Wing lower feathers -->
+  <path d="M38,36 Q22,28 6,30 Q16,40 36,40 Z" fill="#1a0f00"/>
+  <path d="M40,40 Q24,34 8,38 Q18,48 38,46 Z" fill="#1a0f00"/>
+  <path d="M42,44 Q26,40 10,46 Q20,54 40,52 Z" fill="#1a0f00"/>
+  <!-- Ankle strap / detail -->
+  <rect x="30" y="55" width="22" height="6" rx="3" fill="white"/>
+</svg>
