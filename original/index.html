@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joshua Jung</title>
+<meta name="description" content="Joshua Jung, electrical and computer engineering student at Cornell. Embedded systems, digital logic and power.">
+<meta property="og:title" content="Joshua Jung">
+<meta property="og:description" content="Electrical and computer engineering at Cornell. Embedded systems, digital logic and power.">
+<meta name="theme-color" content="#0a1a5c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a1a5c'/%3E%3Cpath d='M6 21a10 10 0 0 1 20 0z' fill='%23ffb08a'/%3E%3Cpath d='M4 24h24' stroke='%238fd3ff' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ground:#081548;--panel:#0e2064;--line:#2c469f;--ink:#f4f7ff;--soft:#bccbf5;--sky:#8fd3ff;--dawn:#ffb08a}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{background:var(--ground);color:var(--ink);font:17px/1.6 'Libre Franklin','Franklin Gothic Medium',Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,.fig{font-weight:600;line-height:1.15;letter-spacing:-.01em;text-wrap:balance}
+h1{font-weight:500}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:clamp(24px,4vw,44px)}
+h3{font-size:clamp(21px,2.4vw,27px)}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--dawn);outline-offset:4px;border-radius:4px}
+.wrap{width:min(1080px,100% - 40px);margin-inline:auto}
+
+/* Hero */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;background:linear-gradient(#0a1a5c 0,#1c48b8 42%,#ffc09a 66%,#081548 66%)}
+#scene{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative}
+nav{display:flex;justify-content:flex-end;gap:clamp(18px,3vw,34px);padding-block:14px}
+nav a{padding:10px 0;text-decoration:none;font-weight:500}
+nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.intro{padding-top:clamp(28px,9vh,110px)}
+h1{font-size:clamp(44px,8vw,92px)}
+.intro p{max-width:34em;margin-top:20px;font-size:clamp(17px,1.7vw,20px)}
+.links{display:flex;gap:10px;margin:22px 0 0 -10px}
+.links a{display:grid;place-items:center;width:50px;height:50px;border-radius:8px;transition:color .2s}
+.links a:hover{color:var(--dawn)}
+.links svg{width:30px;height:30px;fill:currentColor}
+
+/* Body */
+main{position:relative}
+#traces{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#traces path{fill:none;stroke:#3154bd;stroke-width:1.5}
+#traces circle{fill:var(--ground);stroke:#3154bd;stroke-width:1.5}
+#traces .pulse{stroke:var(--dawn);stroke-width:2;stroke-linecap:round;stroke-dasharray:46 1400;animation:run 11s linear infinite}
+@keyframes run{from{stroke-dashoffset:1446}to{stroke-dashoffset:0}}
+section{position:relative;padding-block:clamp(56px,8vw,104px)}
+.project{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--panel);border-radius:14px;overflow:hidden}
+.project+.project{margin-top:24px}
+.project>div{padding:clamp(24px,3.6vw,44px)}
+.project p{margin-top:14px;color:var(--soft)}
+.project .tools{font-size:15px;color:var(--sky)}
+.project svg{display:block;width:100%;height:100%;min-height:270px;background:#14308c}
+.project:nth-of-type(even) svg{order:2}
+svg text{font:500 14px 'Libre Franklin','Franklin Gothic Medium',Arial,sans-serif;fill:var(--ink)}
+.apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:24px}
+.app{display:flex;flex-direction:column;background:var(--panel);border-radius:14px;overflow:hidden}
+.app>svg{display:block;width:100%;background:#14308c}
+.app>div{padding:clamp(24px,3vw,36px)}
+.app p{margin-top:12px;color:var(--soft)}
+.app .tools{font-size:15px;color:var(--sky)}
+.app .go{display:flex;gap:24px;margin-top:10px}
+.go a{padding:10px 0;font-weight:600;text-underline-offset:5px}
+.go a:hover{color:var(--dawn)}
+.fig{display:block;font-size:clamp(28px,3.6vw,40px);color:var(--dawn);margin-top:22px}
+.fig+span{color:var(--soft);font-size:15px}
+.job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:8px 40px;padding-block:24px;border-top:1px solid var(--line)}
+.job span{display:block;color:var(--soft);font-size:15px;margin-top:6px}
+.job h3{font-size:19px;line-height:1.3}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 44px}
+.cols h3{font-size:19px;margin-bottom:10px}
+.cols p{color:var(--soft)}
+.cols p+p{margin-top:10px}
+
+/* Close */
+footer{position:relative;padding-block:clamp(64px,9vw,120px) 32px;background:linear-gradient(var(--ground),#1c48b8 48%,#ffb48c)}
+footer h2{margin-bottom:14px}
+footer small{display:block;margin-top:clamp(64px,10vw,130px);font-size:14px;color:#0a1a5c;font-weight:500}
+
+@media(max-width:760px){
+  .project,.job,.cols,.apps{grid-template-columns:minmax(0,1fr)}
+  .project:nth-of-type(even) svg{order:0}
+  .project svg{min-height:0;aspect-ratio:4/3}
+  #traces{opacity:.4}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#traces .pulse{display:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <nav class="wrap" aria-label="Page sections">
+    <a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#about">About</a>
+  </nav>
+  <div class="wrap intro">
+    <h1>Joshua Jung</h1>
+    <p>I study electrical and computer engineering at Cornell, where I work on embedded systems, digital logic and power. I'm looking for hardware and embedded internships for summer 2027.</p>
+    <div class="links">
+      <a href="https://www.linkedin.com/in/jungjjoshua" aria-label="Joshua Jung on LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+      <a href="https://github.com/jungjjosh" aria-label="Joshua Jung on GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+      <a href="mailto:jungjjoshua@gmail.com" aria-label="Email Joshua Jung" title="Gmail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.144C21.69 2.28 24 3.434 24 5.457z"/></svg></a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <svg id="traces" aria-hidden="true"></svg>
+
+  <section id="projects"><div class="wrap">
+    <h2>Projects</h2>
+
+    <article class="project">
+      <svg viewBox="0 0 480 360" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Scale drawing: position error before, a circle of about 1.5 metres, and after, a dot of about 1.5 centimetres.">
+        <g fill="none" stroke="#3b62d6"><path d="M240 0v360M0 180h480"/><circle cx="240" cy="180" r="50"/><circle cx="240" cy="180" r="100"/></g>
+        <circle cx="240" cy="180" r="140" fill="#8fd3ff" fill-opacity=".16" stroke="#8fd3ff" stroke-width="2"/>
+        <circle cx="240" cy="180" r="1.6" fill="#ffb08a"/>
+        <path d="M243 177l37-37h12" fill="none" stroke="#ffb08a" stroke-width="1.5"/>
+        <text x="298" y="145" style="fill:#ffb08a">With RTK</text>
+        <text x="240" y="72" text-anchor="middle">Standard GPS</text>
+        <text x="240" y="346" text-anchor="middle" style="font-size:13px;fill:#bccbf5">Position error, drawn to scale</text>
+      </svg>
+      <div>
+        <h3>Centimeter GPS for a beach-cleaning robot</h3>
+        <p>For Cornell Nexus, I'm building a base station and rover that will tell our autonomous robot where it is. It runs on our own hardware, with no paid correction service, and has streamed live position into ROS 2.</p>
+        <p>At one point the base station kept losing its satellites. The cause was a missing minus sign in its longitude.</p>
+        <span class="fig">1–2 m to 1–2 cm</span><span>position error, before and after</span>
+        <p class="tools">u-blox ZED-F9P, RTCM3, UART, ROS 2</p>
+      </div>
+    </article>
+
+    <article class="project">
+      <svg viewBox="0 0 480 360" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Simplified single-cycle processor: program counter, instruction memory, registers, ALU and data memory, with a control unit above.">
+        <g fill="none" stroke="#8fd3ff" stroke-width="2">
+          <path d="M88 200h22M182 200h22M276 200h22M362 200h22"/>
+          <path d="M420 240v46H240v-46M146 160v-62h52M240 126v34M282 98h48v66"/>
+        </g>
+        <g fill="#0e2064" stroke="#8fd3ff" stroke-width="2">
+          <rect x="40" y="160" width="48" height="80" rx="4"/><rect x="110" y="160" width="72" height="80" rx="4"/>
+          <rect x="204" y="160" width="72" height="80" rx="4"/><path d="M298 152l64 26v44l-64 26v-34l12-14-12-14z"/>
+          <rect x="384" y="160" width="72" height="80" rx="4"/><rect x="198" y="70" width="84" height="56" rx="28" stroke="#ffb08a"/>
+        </g>
+        <g text-anchor="middle"><text x="64" y="205">PC</text><text x="146" y="197">Instr.</text><text x="146" y="214">memory</text><text x="240" y="205">Registers</text><text x="337" y="205">ALU</text><text x="420" y="197">Data</text><text x="420" y="214">memory</text><text x="240" y="103" style="fill:#ffb08a">Control</text></g>
+      </svg>
+      <div>
+        <h3>A RISC-V processor on an FPGA</h3>
+        <p>On a three-person team, I designed the datapath and control unit for TinyRV1, a small single-cycle processor, then tested it in simulation and on real hardware.</p>
+        <p>A 38-instruction program took 3.06&nbsp;µs on the board. We had predicted 3.04&nbsp;µs.</p>
+        <span class="fig">12.5 MHz</span><span>clock speed, with timing met</span>
+        <p class="tools">Verilog, Quartus, Verilator, Icarus Verilog</p>
+      </div>
+    </article>
+
+    <article class="project">
+      <svg viewBox="0 0 480 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Diagram of a power board taking 12 volts in and supplying 5 volts out.">
+        <g fill="none" stroke-width="5" stroke-linecap="round"><path stroke="#ffb08a" d="M0 150h110l22 22h34M0 210h110l22-22h34"/><path stroke="#8fd3ff" d="M314 164h30l44-44h92M314 180h166M314 196h30l44 44h92"/></g>
+        <rect x="160" y="100" width="160" height="160" rx="10" fill="#0e2064" stroke="#8fd3ff" stroke-width="2"/>
+        <g fill="#14308c" stroke="#8fd3ff" stroke-width="2"><circle cx="178" cy="118" r="6"/><circle cx="302" cy="118" r="6"/><circle cx="178" cy="242" r="6"/><circle cx="302" cy="242" r="6"/></g>
+        <g text-anchor="middle"><text x="240" y="176">Power</text><text x="240" y="195">distribution</text></g>
+        <text x="28" y="134" style="font-size:20px;fill:#ffb08a">12 V</text><text x="418" y="106" style="font-size:20px;fill:#8fd3ff">5 V</text>
+      </svg>
+      <div>
+        <h3>Power board for the same robot</h3>
+        <p>I contributed to the schematic, layout and soldering of the board that turns the robot's 12 V supply into 5 V.</p>
+        <span class="fig">12 V to 5 V</span><span>power distribution</span>
+        <p class="tools">Altium, soldering</p>
+      </div>
+    </article>
+
+    <div class="apps">
+      <article class="app">
+        <svg viewBox="0 0 480 230" aria-hidden="true"><g transform="translate(120 128) rotate(-16)"><rect x="-38" y="-56" width="76" height="112" rx="8" fill="#0e2064" stroke="#8fd3ff" stroke-width="2"/><path d="M0-30l20 30-20 30-20-30z" fill="none" stroke="#8fd3ff" stroke-width="2"/></g><g transform="translate(200 128) rotate(-5)"><rect x="-38" y="-56" width="76" height="112" rx="8" fill="#0e2064" stroke="#8fd3ff" stroke-width="2"/><path d="M0-30l20 30-20 30-20-30z" fill="none" stroke="#8fd3ff" stroke-width="2"/></g><g transform="translate(280 128) rotate(5)"><rect x="-38" y="-56" width="76" height="112" rx="8" fill="#ffb08a" stroke="#ffb08a" stroke-width="2"/><path d="M-20 14v-26l11 11 9-19 9 19 11-11v26z" fill="#0e2064"/></g><g transform="translate(360 128) rotate(16)"><rect x="-38" y="-56" width="76" height="112" rx="8" fill="#0e2064" stroke="#8fd3ff" stroke-width="2"/><path d="M0-30l20 30-20 30-20-30z" fill="none" stroke="#8fd3ff" stroke-width="2"/></g></svg>
+        <div>
+          <h3>COUP online</h3>
+          <p>A browser version of the bluffing card game Coup for 2 to 6 players. Make a room, share the code and play. The server keeps every hand hidden and sends each move to all players live.</p>
+          <p class="tools">TypeScript, React, Node.js, Socket.io</p>
+          <p class="go"><a href="https://coupgameonline.onrender.com">Play it</a><a href="https://github.com/jungjjosh/coup">See the code</a></p>
+        </div>
+      </article>
+      <article class="app">
+        <svg viewBox="0 0 480 230" aria-hidden="true"><rect x="96" y="34" width="210" height="230" rx="8" fill="#0e2064" stroke="#8fd3ff" stroke-width="2"/><g stroke-linecap="round" stroke-width="6"><path d="M122 70h118" stroke="#ffb08a"/><path d="M122 104h156M122 130h140M122 156h152M122 182h74" stroke="#5f7fe0"/></g><path d="M212 172v20" stroke="#f4f7ff" stroke-width="3"/><circle cx="350" cy="116" r="44" fill="#14308c" stroke="#8fd3ff" stroke-width="2"/><path d="M350 116V72a44 44 0 0 1 41.8 57.6z" fill="#ffb08a"/></svg>
+        <div>
+          <h3>promptperday</h3>
+          <p>A daily writing app. Each day brings one question, a few minutes to think and five minutes to write. Finished entries go on a calendar you can look back through.</p>
+          <p class="tools">TypeScript, Next.js, PostgreSQL, Prisma</p>
+          <p class="go"><a href="https://github.com/jungjjosh/promptperday">See the code</a></p>
+        </div>
+      </article>
+    </div>
+  </div></section>
+
+  <section id="experience"><div class="wrap">
+    <h2>Experience</h2>
+    <div class="job"><div><h3>Cornell Nexus</h3><span>Electrical subteam, social chair<br>Nov 2025 to present</span></div><p>Electrical systems for a solar-powered, autonomous beach-cleaning robot, built by a team of more than 50. I also run events across four subteams.</p></div>
+    <div class="job"><div><h3>Energy Transition Club at Cornell</h3><span>Carbon capture analyst<br>Feb 2026 to present</span></div><p>Research on carbon capture programs and on how data center growth affects electricity prices. Atkinson staff rated our gas-testing proposal highly feasible.</p></div>
+    <div class="job"><div><h3>Kappa Theta Pi</h3><span>New member education advisor<br>Feb 2026 to present</span></div><p>I review hardware and ECE projects for new members of Cornell's professional technology fraternity.</p></div>
+    <div class="job"><div><h3>SCIIS Lab, NJIT</h3><span>Research intern<br>Summer 2024</span></div><p>Analyzed sustainability and construction data across three case studies, with weekly research briefs.</p></div>
+  </div></section>
+
+  <section id="about"><div class="wrap">
+    <h2>About</h2>
+    <div class="cols">
+      <div><h3>Education</h3><p>Cornell University, B.S. in Electrical and Computer Engineering. GPA 3.82.</p><p>Digital logic, circuits, electromagnetism, linear algebra and differential equations.</p></div>
+      <div><h3>Tools</h3><p>Altium, Verilog, Quartus, LTspice, oscilloscope and soldering iron.</p><p>C/C++, Python, MATLAB, Git and Linux.</p></div>
+      <div><h3>Away from the bench</h3><p>Training for triathlons, playing soccer and guitar, cooking and baking, and beekeeping.</p></div>
+    </div>
+  </div></section>
+</main>
+
+<footer><div class="wrap">
+  <h2>Get in touch</h2>
+  <p>I'd be glad to talk about internships, projects or robots. My email is jungjjoshua@gmail.com.</p>
+  <div class="links">
+      <a href="https://www.linkedin.com/in/jungjjoshua" aria-label="Joshua Jung on LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+      <a href="https://github.com/jungjjosh" aria-label="Joshua Jung on GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+      <a href="mailto:jungjjoshua@gmail.com" aria-label="Email Joshua Jung" title="Gmail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.144C21.69 2.28 24 3.434 24 5.457z"/></svg></a>
+    </div>
+  <small>Joshua Jung, 2026</small>
+</div></footer>
+
+<script>
+{
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Seeded random, so the board looks the same on every visit
+const seeded = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
+
+/* Hero: sunrise over a circuit board drawn in perspective */
+const cv = document.getElementById('scene'), cx = cv.getContext('2d'), base = document.createElement('canvas');
+let W, H, hy, sx, routes = [], seen = true;
+const project = ([u, z]) => [sx + u * W / z, hy + (H - hy) * 1.05 / z];
+
+function buildScene() {
+  const d = Math.min(devicePixelRatio || 1, 2);
+  W = cv.clientWidth; H = cv.clientHeight;
+  const small = W < 760;
+  hy = H * (small ? .8 : .72); sx = W * (small ? .5 : .7);
+  for (const c of [cv, base]) { c.width = W * d; c.height = H * d; }
+  cx.setTransform(d, 0, 0, d, 0, 0);
+  const g = base.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0);
+
+  const sky = g.createLinearGradient(0, 0, 0, hy);
+  [[0, '#0a1a5c'], [.55, '#1b45b4'], [.8, '#5a7fdc'], [.93, '#f2ab98'], [1, '#ffd3a8']].forEach(s => sky.addColorStop(...s));
+  g.fillStyle = sky; g.fillRect(0, 0, W, hy);
+
+  // Satellites on their orbits
+  const r = seeded(11);
+  g.strokeStyle = 'rgba(143,211,255,.32)'; g.lineWidth = 1;
+  [1, 1.35, 1.7].forEach((k, i) => {
+    const R = Math.min(W, 1100) * .3 * k;
+    g.beginPath(); g.ellipse(sx, hy, R * 1.25, R, 0, Math.PI, 2 * Math.PI); g.stroke();
+    [[-.8], [-.62], [-1]][i].forEach(a => {
+      const x = sx + R * 1.25 * Math.cos(a), y = hy + R * Math.sin(a);
+      g.save(); g.translate(x, y); g.rotate(a + 1.9);
+      g.fillStyle = '#8fd3ff'; g.fillRect(-13, -3, 8, 6); g.fillRect(5, -3, 8, 6);
+      g.fillStyle = '#fff'; g.fillRect(-3.5, -4.5, 7, 9); g.restore();
+    });
+  });
+
+  // Sun
+  const sr = Math.min(W * .16, 120);
+  const glow = g.createRadialGradient(sx, hy, sr * .5, sx, hy, sr * 3.4);
+  glow.addColorStop(0, 'rgba(255,205,160,.8)'); glow.addColorStop(1, 'rgba(255,150,120,0)');
+  g.globalCompositeOperation = 'screen'; g.fillStyle = glow; g.fillRect(0, 0, W, hy); g.globalCompositeOperation = 'source-over';
+  g.fillStyle = '#fff1dc'; g.beginPath(); g.arc(sx, hy, sr, Math.PI, 0); g.fill();
+
+  // Board
+  const land = g.createLinearGradient(0, hy, 0, H);
+  land.addColorStop(0, '#3558c4'); land.addColorStop(.3, '#14308c'); land.addColorStop(1, '#081548');
+  g.fillStyle = land; g.fillRect(0, hy, W, H - hy);
+
+  // Traces: straight runs with 45-degree jogs, some ending in a via
+  routes = [];
+  for (let i = -30; i <= 30; i++) {
+    if (r() < .18) continue;
+    let u = i * .085, z = 90; const p = [[u, z]];
+    while (z > 1) {
+      const n = Math.max(.9, z * (.45 + r() * .35)); p.push([u, n]);
+      if (n <= 1.2) break;
+      const j = (r() < .5 ? -1 : 1) * .0425, m = Math.max(.9, n - n * .12); u += j; p.push([u, m]); z = m;
+      if (z < 5 && r() < .3) break;
+    }
+    const q = p.map(project), end = p[p.length - 1];
+    g.strokeStyle = i % 5 ? 'rgba(143,211,255,.5)' : 'rgba(255,190,150,.8)';
+    for (let k = 1; k < q.length; k++) {
+      g.lineWidth = Math.min(3.2, .5 + 3 / p[k][1]);
+      g.beginPath(); g.moveTo(...q[k - 1]); g.lineTo(...q[k]); g.stroke();
+    }
+    if (end[1] > 1.2) {
+      const [x, y] = q[q.length - 1], v = 13 / end[1];
+      g.fillStyle = '#0b1c5e'; g.lineWidth = Math.max(1, v * .35);
+      g.beginPath(); g.ellipse(x, y, v, v * .45, 0, 0, 7); g.fill(); g.stroke();
+    }
+    if (r() < .4) routes.push({ p, t: r(), s: .1 + r() * .08 });
+  }
+  frame(0, true);
+}
+
+let last = 0;
+function frame(now, once) {
+  const dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
+  if (seen || once) {
+    cx.clearRect(0, 0, W, H); cx.drawImage(base, 0, 0, W, H);
+    cx.fillStyle = '#fff1dc';
+    for (const o of routes) {
+      o.t = (o.t + o.s * dt) % 1;
+      // Constant ground speed: depth falls from the horizon to the end of the trace
+      const zs = o.p[0][1], ze = o.p[o.p.length - 1][1], z = zs * Math.pow(ze / zs, o.t);
+      const k = o.p.findIndex(a => a[1] <= z), b = o.p[Math.max(1, k)], a = o.p[Math.max(1, k) - 1];
+      const f = a[1] === b[1] ? 0 : (a[1] - z) / (a[1] - b[1]);
+      const [x, y] = project([a[0] + (b[0] - a[0]) * f, z]);
+      cx.beginPath(); cx.arc(x, y, Math.min(4, 1 + 3 / z), 0, 7); cx.fill();
+    }
+  }
+  if (!once && !still) requestAnimationFrame(frame);
+}
+const heroSize = new ResizeObserver(buildScene); heroSize.observe(cv);
+const heroSeen = new IntersectionObserver(e => { seen = e[0].isIntersecting; }); heroSeen.observe(cv);
+if (!still) requestAnimationFrame(frame);
+
+/* Rest of the page: the same traces running down both edges */
+const svg = document.getElementById('traces');
+function buildTraces() {
+  const w = svg.clientWidth, h = svg.clientHeight, r = seeded(23);
+  const room = (w - Math.min(1080, w - 40)) / 2 - 6, n = Math.max(2, Math.min(9, Math.floor(room / 20)));
+  let out = '';
+  for (const side of [0, 1]) for (let i = 0; i < n; i++) {
+    const X = x => (side ? w - x : x).toFixed(1);
+    const step = room / (n + 1); let x = 4 + i * step, y = 0, d = `M${X(x)} 0`, stop = h * (i === 0 ? 1 : .35 + r() * .65);
+    while (y < stop) {
+      y += 160 + r() * 320; if (y >= stop) { y = stop; d += `V${y.toFixed(1)}`; break; }
+      const nx = x > 4 + i * step ? 4 + i * step : x + step * .5;
+      d += `V${y.toFixed(1)}L${X(nx)} ${(y + Math.abs(nx - x)).toFixed(1)}`; y += Math.abs(nx - x); x = nx;
+    }
+    out += `<path d="${d}"/>`;
+    if (i % 3 === 0) out += `<path class="pulse" style="animation-delay:${(-r() * 11).toFixed(1)}s" d="${d}"/>`;
+    if (stop < h) out += `<circle cx="${X(x)}" cy="${stop.toFixed(1)}" r="5"/>`;
+  }
+  svg.innerHTML = out;
+}
+const pageSize = new ResizeObserver(buildTraces); pageSize.observe(svg);
+}
+</script>
+</body>
+</html>
